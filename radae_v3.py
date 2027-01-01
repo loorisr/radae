@@ -61,7 +61,7 @@ class RADEv3Receiver:
     NNEW = 25             # symbols with a stronger correlation at another timing before we resync
     TNEW = 1.35           # how much stronger, the signal has a sidelobe of 0.6 at -88 samples
     HANGOVER = 38         # symbols without a signal before we lose sync, 1.5 s
-    TEOO = 0.46           # end of over detection threshold, speech is less than 0.40
+    TEOO = [[0, 6], [0.48, 0.65]]   # end of over threshold against SNR (dB), false alarms need more margin at high SNR
     ALPHA_EOO = 0.5
     KP, KI = 0.004, 8E-6  # timing loop, slow so it averages over the paths of fading channels
     PPM_MAX = 250
@@ -244,7 +244,7 @@ class RADEv3Receiver:
         # leaky, so an isolated noise peak doesn't keep us in sync after the signal has gone
         self.count = max(0, self.count - 4) if self.sig else self.count + 1
         reason = ""
-        self.count_eoo = self.count_eoo + 1 if self.eoo_metric > self.TEOO else 0
+        self.count_eoo = self.count_eoo + 1 if self.eoo_metric > np.interp(self.snr_est_dB, *self.TEOO) else 0
         if self.eoo_en and self.count_eoo == 2:
             reason = "end of over"
         elif self.count >= self.HANGOVER:
