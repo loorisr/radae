@@ -26,6 +26,7 @@ parser.add_argument('--sine_freq', type=float, default=1000.)
 parser.add_argument('--noise', type=float, default=0., help='no signal, test for false acquisition over this many seconds')
 parser.add_argument('--start', type=float, default=0., help='start this many seconds into the features')
 parser.add_argument('--secs', type=float, default=0., help='length of speech to use (default all)')
+parser.add_argument('--silence', type=float, default=0., help='add this many seconds without speech at the start, and again in the middle')
 parser.add_argument('--seed', type=int, default=0)
 parser.add_argument('--no_cp_combine', action='store_false', dest='cp_combine')
 parser.add_argument('--no_eoo', action='store_false', dest='eoo')
@@ -44,6 +45,10 @@ else:
     f = np.fromfile(args.features, dtype=np.float32).reshape(-1, 36)[int(100*args.start):, :20]
     if args.secs:
         f = f[:int(100*args.secs)]
+    if args.silence:
+        # repeat the quietest frame, c0 is the first feature
+        silence = np.tile(f[np.argmin(f[:, 0])], (int(100*args.silence), 1))
+        f = np.concatenate([silence, f[:len(f)//2], silence, f[len(f)//2:]])
     f = f[:len(f)//4*4]
     f = np.concatenate([f, -np.ones((len(f), 1), dtype=np.float32)], axis=1)
     transmitter = RADEv3Transmitter(model)

@@ -862,6 +862,14 @@ foreach(t "awgn -2 0.24 0" "mpp 3 0.24 0" "mpd 5 0.26 0" "awgn 6 0.40 0.3")
     set_tests_properties(${name} PROPERTIES PASS_REGULAR_EXPRESSION "PASS")
 endforeach()
 
+# without speech the symbols repeat.  The receiver must find the right timing, and then keep it
+add_test(NAME v3_silence
+         COMMAND sh -c "cd ${CMAKE_SOURCE_DIR}; \
+                       ${CMAKE_BINARY_DIR}/src/lpcnet_demo -features wav/brian_g8sez.wav v3_silence_in.f32; \
+                       python3 test/v3_spot.py v3/model.pth v3_silence_in.f32 --chan mpp --snr 6 --silence 10 --seed 1 --loss_test 0.24; \
+                       rm -f v3_silence_in.f32")
+         set_tests_properties(v3_silence PROPERTIES PASS_REGULAR_EXPRESSION "PASS")
+
 # no false acquisitions on noise
 add_test(NAME v3_noise
          COMMAND sh -c "cd ${CMAKE_SOURCE_DIR}; python3 test/v3_spot.py v3/model.pth --noise 300")

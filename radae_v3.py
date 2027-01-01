@@ -47,6 +47,24 @@ class RADEv3Transmitter:
         return self._filter(np.concatenate([p, np.zeros(self.delay, dtype=p.dtype)]).astype(np.complex64))
 
 
+class Candidate:
+    """A possible timing, and what we know about the carriers there"""
+
+    def __init__(self, n_carriers, n_offsets, timing=0., freq=0.):
+        self.timing, self.freq = timing, freq
+        self.count = 0                         # consecutive symbols with this timing
+        self.llr, self.k = 0., 0               # log likelihood ratio of the best carrier offset k
+        self.score = np.zeros(n_offsets)       # log likelihood of each carrier offset
+        self.power = np.zeros(n_carriers)      # smoothed power of each carrier
+        self.n_power = 0                       # number of symbols in the smoothed power
+        self.novelty = 1.                      # 0 if this symbol is the same as the last one
+        self.power_novel = np.zeros(n_carriers)     # as power, but only from symbols that change
+        self.n_novel = 0
+        self.interference = np.zeros(n_carriers, dtype=bool)
+        self.power_interference = 0.           # fraction of the received power
+        self.snr_est_dB = -10.
+
+
 class RADEv3Receiver:
     """Feed nin samples (see self.nin) to process(), returns 4 feature vectors or None."""
 
@@ -54,8 +72,12 @@ class RADEv3Receiver:
     TSIG = 0.31           # signal detection threshold to sync, noise is below 0.30
     THOLD = 0.24          # and to stay in sync
     NSYNC = 4             # consecutive detections to sync
+    NCAND = 5             # timings tested at the same time, there can be several peaks without speech
     TALIGN = 5.0          # log likelihood ratio between the best two carrier offsets to sync
+    NLONG = 20            # or sync after this many detections, if the strongest timing also has the best
+    TLONG = 2.5           # score by this much.  The scores stay low when the symbols repeat
     ALPHA_ALIGN = 0.95    # forgetting factor of the carrier offset scores
+    WMIN = 0.2            # smallest weight of a repeated symbol before we sync
     TREALIGN = 9.0        # log likelihood ratio to change the carrier offset in sync
     FMAX = 90.            # largest freq offset (Hz)
     NNEW = 25             # symbols with a stronger correlation at another timing before we resync
@@ -70,6 +92,8 @@ class RADEv3Receiver:
     P_TARGET = 0.5        # AGC target power
     CP_COMBINE_SNR = 2.0  # average the cyclic prefix when the SNR estimate is below this
     TINT = 20.            # a carrier this much stronger than the median has interference on it, more than fading does
+    TINT1 = 200.          # add this over the number of symbols we have looked at
+    NINT = 0.8            # only look for interference in symbols at least this different from the last
 
     def __init__(self, model, bpf=True, agc=True, eoo=True, cp_combine=True, verbose=False):
         assert model.align is not None, "no carrier alignment network, run train_align_v3.py"
@@ -103,20 +127,21 @@ class RADEv3Receiver:
         self.holdoff = 0
         self.R = np.zeros(self.L, dtype=np.complex64)
         self.P = np.zeros(self.L, dtype=np.float32)
-        self.score = np.zeros(2*self.model.align.kmax + 1)
+        self.candidates = []
+        self.c = self._candidate()
         self.Ry_max = 0.
         self.eoo_metric = 0.
         self.count_eoo = 0
         self.freq_offset = self.delta_hat = self.delta_rate = 0.
         self.phase = 1. + 0j
-        self._reset_carriers()
-        self.snr_est_dB = -10.
 
-    def _reset_carriers(self):
-        self.power_carriers = np.zeros(self.model.Nc + 2*self.model.align.kmax)
-        self.n_carriers = 0   # number of symbols in the smoothed power
-        self.interference = np.zeros(len(self.power_carriers), dtype=bool)
-        self.power_interference = 0.   # fraction of the received power
+    @property
+    def snr_est_dB(self):
+        return self.c.snr_est_dB
+
+    def _candidate(self, timing=0., freq=0.):
+        K = self.model.align.kmax
+        return Candidate(self.model.Nc + 2*K, 2*K + 1, timing, freq)
 
     def _correlate(self):
         """Smoothed cyclic prefix correlation at each possible symbol start.  The smoothed power
@@ -133,7 +158,8 @@ class RADEv3Receiver:
         # an interfering sine wave adds the same correlation to every timing, so remove the median
         R = self.R - (np.median(self.R.real) + 1j*np.median(self.R.imag))
         rho = np.abs(R)/(self.P + 1e-12)
-        self.g = int(np.argmax(rho))
+        self.Rm, self.rho = R, rho
+        self.g = self.g_max = int(np.argmax(rho))
         self.Ry_max = float(rho[self.g])
         self.sig = self.Ry_max > self.TSIG
         if self.state == "sync":
@@ -143,24 +169,80 @@ class RADEv3Receiver:
             self.new = self.sig and self.Ry_max > self.TNEW*rho[g]
             self.sig = bool(rho[g] > self.THOLD)
             self.g, self.Ry_max = g, float(rho[g])
-        self.f_frac = -np.angle(R[self.g])*self.Fs/(2*np.pi*M)
+            # at the current timing rather than the peak, as the peak can move without speech, and
+            # the cyclic prefix is only a copy of the end of the symbol at the correct timing
+            self.f_frac = self._freq(int(round(self.delta_hat)) % L)
 
-    def _snr(self, X, freq):
-        """Update the SNR estimate (3 kHz noise bandwidth) from the power of the carriers, and the
-        noise in the unused carriers either side of them"""
+    def _freq(self, timing):
+        """Freq offset from the cyclic prefix, modulo the carrier spacing"""
+        return -np.angle(self.Rm[timing])*self.Fs/(2*np.pi*self.M)
+
+    def _peaks(self):
+        """The largest peaks of the cyclic prefix correlation, at least Ncp samples apart"""
+        rho, g = self.rho.copy(), []
+        while len(g) < self.NCAND and np.max(rho) > self.TSIG:
+            g.append(int(np.argmax(rho)))
+            rho[(g[-1] + np.arange(-self.Ncp, self.Ncp + 1)) % self.L] = 0.
+        return g
+
+    def _acquire(self):
+        """Update the candidates, and return the best if it's good enough to sync"""
+        self.candidates = self._update(self._peaks())
+        # the candidates are in order of correlation, so the first has the strongest
+        rest = max([c.llr for c in self.candidates[1:]], default=0.)
+        if self.candidates and self.candidates[0].count >= self.NLONG and self.candidates[0].llr > rest + self.TLONG:
+            return self.candidates[0]
+        good = [c for c in self.candidates if c.count >= self.NSYNC and c.llr > self.TALIGN]
+        return max(good, key=lambda c: c.llr) if good else None
+
+    def _update(self, timings):
+        """Returns candidates for these timings, that continue the existing ones if they are close"""
+        L, candidates = self.L, []
+        for g in timings:
+            # the scores are for one timing
+            near = [c for c in self.candidates if c not in candidates and abs((g - c.timing + L/2) % L - L/2) <= self.Ncp]
+            c = max(near, key=lambda c: c.count) if near else self._candidate(freq=self._freq(g))
+            c.timing = float(g)
+            c.count += 1
+            # unwrap, so that k means the same thing from one symbol to the next
+            c.freq += (self._freq(g) - c.freq + self.df/2) % self.df - self.df/2
+            self._align(c, g, c.freq)
+            candidates.append(c)
+        return candidates
+
+    def _measure(self, c, X0, X1, freq):
+        """Update what we know about candidate c from the carriers of the last two symbols"""
         K, a = self.model.align.kmax, self.ALPHA
-        self.power_carriers = a*self.power_carriers + (1 - a)*np.abs(X)**2
-        # the median ignores an interfering carrier.  Allow for the slope of the input filter
-        n = np.r_[0:K, len(X) - K:len(X)]
-        noise = np.median(self.power_carriers[n]/self._filter_gain(n - K, freq)) + 1e-12
-        # two path channels have deep notches, but the peaks are less than 6 dB above the median
-        p = self.power_carriers
-        self.n_carriers += 1
-        self.interference = p > (self.TINT + 24/self.n_carriers)*np.median(p[K:-K])
-        self.power_interference = np.sum(p[self.interference])/np.sum(p)
-        good = ~self.interference[K:-K]
+        P = np.abs(X1)**2
+        c.power = p = a*c.power + (1 - a)*P
+        c.n_power += 1
+        # noise from the unused carriers either side, the median ignores an interfering carrier.
+        # Allow for the slope of the input filter
+        n = np.r_[0:K, len(P) - K:len(P)]
+        noise = np.median(p[n]/self._filter_gain(n - K, freq)) + 1e-12
+
+        # Without speech the symbols are almost the same, so each one tells us little that is new.
+        # Compare the coherence of two symbols with that of identical symbols and this much noise.
+        # Limit the strongest carriers, they may be interference
+        if c.n_power > 1:
+            P0, P1 = np.abs(X0[K:-K])**2 + 1e-12, P[K:-K] + 1e-12
+            w = np.minimum(1., 9*np.median(P1)/np.maximum(P0, P1))
+            same = np.sum(w*np.maximum(0., P1 - noise/(1 - a**c.n_power)))**2
+            c.novelty = 1. - min(1., np.abs(np.sum(w*np.conj(X0[K:-K])*X1[K:-K]))**2/max(same, 0.1*np.sum(w*P0)*np.sum(w*P1)))
+
+            # a repeated symbol also has carriers much stronger than the others, so only look for
+            # interference when the symbols change
+            if c.novelty > self.NINT:
+                c.power_novel = a*c.power_novel + (1 - a)*P
+                c.n_novel += 1
+                q = c.power_novel
+                c.interference = q > (self.TINT + self.TINT1/c.n_novel)*np.median(q[K:-K])
+                c.power_interference = np.sum(q[c.interference])/np.sum(q)
+
+        # SNR in a 3 kHz noise bandwidth
+        good = ~c.interference[K:-K]
         signal = max(np.sum(p[K:-K][good]) - np.sum(good)*noise, 0.01*noise)*self.model.Nc/np.sum(good)
-        self.snr_est_dB = 10*np.log10(signal*self.Fs/(noise*self.M*3000))
+        c.snr_est_dB = 10*np.log10(signal*self.Fs/(noise*self.M*3000))
 
     def _filter_gain(self, carrier, freq):
         """Power gain of the input filter"""
@@ -170,9 +252,8 @@ class RADEv3Receiver:
         h = self.fir.h
         return np.abs(np.exp(-1j*np.outer(w, np.arange(len(h)))) @ h)**2
 
-    def _align(self, timing, freq):
-        """Update the scores of each integer carrier offset from freq, using the last two symbols.
-        Returns the best offset and its log likelihood ratio to the second best"""
+    def _align(self, c, timing, freq):
+        """Update the scores of each integer carrier offset from freq, using the last two symbols"""
         L, M, K = self.L, self.M, self.model.align.kmax
         st = int(round(timing))
         x = self.buf[st:st + 2*L]*np.exp(-2j*np.pi*freq/self.Fs*np.arange(2*L))
@@ -180,14 +261,17 @@ class RADEv3Receiver:
         x = np.stack([x[n0:n0 + M], x[L + n0:L + n0 + M]]).astype(np.complex64)
         with torch.no_grad():
             X = torch.matmul(torch.from_numpy(x), self.W_align)
-            self._snr(X[1].numpy(), freq)
-            X[:, torch.from_numpy(self.interference)] = 0.
+            self._measure(c, X[0].numpy(), X[1].numpy(), freq)
+            X[:, torch.from_numpy(c.interference)] = 0.
             score = torch.log_softmax(self.model.align(X[0], X[1]), dim=-1).numpy()
-        self.score = self.ALPHA_ALIGN*self.score + score
+        # in sync we also only forget when there is something new
+        weight = c.novelty if c is self.c else max(self.WMIN, c.novelty)
+        forget = (1 - self.ALPHA_ALIGN)*(c.novelty if c is self.c else 1.)
+        c.score = (1 - forget)*c.score + weight*score
         k = np.arange(-K, K + 1)
-        s = np.where(np.abs(freq + k*self.df) <= self.FMAX, self.score, -np.inf)
+        s = np.where(np.abs(freq + k*self.df) <= self.FMAX, c.score, -np.inf)
         i = int(np.argmax(s))
-        return int(k[i]), float(s[i] - np.max(np.delete(s, i)))
+        c.k, c.llr = int(k[i]), float(s[i] - np.max(np.delete(s, i)))
 
     def process(self, rx):
         assert len(rx) == self.nin
@@ -210,32 +294,26 @@ class RADEv3Receiver:
         if self.state == "idle":
             self.holdoff = max(0, self.holdoff - 1)
             if not self.sig or self.holdoff:
-                self.count = 0
+                self.candidates = []
                 return None
-            if self.count == 0 or abs((self.g - self.delta_hat + L/2) % L - L/2) > self.Ncp:
-                # the scores are for one timing
-                self.count = 0
-                self.score[:] = 0.
-                self._reset_carriers()
-                self.freq_offset = self.f_frac
-            self.delta_hat = float(self.g)
-            self.count += 1
-            # unwrap, so that k means the same thing from one symbol to the next
-            self.freq_offset += (self.f_frac - self.freq_offset + self.df/2) % self.df - self.df/2
-            k, llr = self._align(self.g, self.freq_offset)
-            if self.count >= self.NSYNC and llr > self.TALIGN:
+            c = self._acquire()
+            if c:
                 self.state = "sync"
                 self.n_acq += 1
-                self.count = 0
-                self.freq_offset += k*self.df
-                self.score = np.roll(self.score, -k)
-                self._reset_carriers()
+                self.delta_hat = c.timing
+                self.freq_offset = c.freq + c.k*self.df
                 if self.verbose:
-                    print(f"{self.s:5d} sync  timing {self.g:3d} freq {self.freq_offset:6.1f} Hz llr {llr:4.1f} SNR {self.snr_est_dB:4.1f} dB")
+                    print(f"{self.s:5d} sync  timing {c.timing:3.0f} freq {self.freq_offset:6.1f} Hz llr {c.llr:4.1f} SNR {c.snr_est_dB:4.1f} dB")
+                # the powers are for another freq offset
+                self.c = self._candidate()
+                self.c.score = np.roll(c.score, -c.k)
+                self.candidates = []
             return None
 
         # timing: proportional + integral loop, the integrator is frozen in fades
+        # Without speech the peak of the correlation can be in the wrong place, so give it less weight
         err = (self.g - self.delta_hat + L/2) % L - L/2
+        err *= self.c.novelty
         if self.sig:
             self.delta_rate = np.clip(self.delta_rate + self.KI*err, -self.PPM_MAX*1E-6*L, self.PPM_MAX*1E-6*L)
             self.delta_hat += self.KP*err
@@ -243,20 +321,24 @@ class RADEv3Receiver:
         # freq: the measurement is modulo the carrier spacing
         ferr = (self.f_frac - self.freq_offset + self.df/2) % self.df - self.df/2
         if self.sig:
-            self.freq_offset += (1 - self.BETA_F)*ferr
+            self.freq_offset += (1 - self.BETA_F)*self.c.novelty*ferr
 
-        k, llr = self._align(self.delta_hat, self.freq_offset)
+        self._align(self.c, self.delta_hat, self.freq_offset)
+        k = self.c.k
         if self.sig:
-            if k != 0 and llr > self.TREALIGN:
+            if k != 0 and self.c.llr > self.TREALIGN:
                 self.freq_offset += k*self.df
-                self.score = np.zeros_like(self.score)
-                self._reset_carriers()
+                self.c = self._candidate()
                 if self.verbose:
                     print(f"{self.s:5d} moved {k:d} carriers, freq {self.freq_offset:6.1f} Hz")
 
         features = self._decode()
 
+        # a stronger signal at another timing.  Without speech there are peaks at the wrong timing, so
+        # it must also look more like a V3 signal than this one
+        self.candidates = self._update([self.g_max]) if self.new else []
         self.count_new = self.count_new + 1 if self.new else 0
+        better = self.new and self.candidates[0].llr > max(self.TALIGN, self.c.llr)
         # leaky, so an isolated noise peak doesn't keep us in sync after the signal has gone
         self.count = max(0, self.count - 4) if self.sig else self.count + 1
         reason = ""
@@ -265,7 +347,7 @@ class RADEv3Receiver:
             reason = "end of over"
         elif self.count >= self.HANGOVER:
             reason = "signal lost"
-        elif self.count_new >= self.NNEW:
+        elif self.count_new >= self.NNEW and better:
             reason = "new signal"
         if reason:
             if self.verbose:
@@ -289,6 +371,8 @@ class RADEv3Receiver:
         self.nin = self.L + n
         self.delta_hat -= n
         self.R, self.P = np.roll(self.R, -n), np.roll(self.P, -n)
+        for c in self.candidates:
+            c.timing = (c.timing - n) % self.L
 
     def _decode(self):
         L, M, Ncp, m = self.L, self.M, self.Ncp, self.model
@@ -303,7 +387,7 @@ class RADEv3Receiver:
         rx = torch.from_numpy(rx.astype(np.complex64))
 
         K = self.model.align.kmax
-        interference = self.interference[K:-K]
+        interference = self.c.interference[K:-K]
 
         # end of over: the channel measured from a known symbol is sparse in time
         y = np.fft.fft(rx[Ncp:].numpy())
@@ -322,6 +406,6 @@ class RADEv3Receiver:
             if np.any(interference):
                 # like a notch in the channel, and undo the effect of the interference on the AGC
                 self.z_hat *= torch.from_numpy(np.repeat(~interference, 2)).float()
-                self.z_hat /= max(0.05, 1. - self.power_interference)**0.5
+                self.z_hat /= max(0.05, 1. - self.c.power_interference)**0.5
             features = m.core_decoder_statefull(self.z_hat)[0]
         return features.numpy()
