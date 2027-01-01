@@ -49,12 +49,17 @@ def carriers(x):
     x = x*torch.exp(-2j*math.pi*f[:, None]*torch.arange(T*L)/Fs)
     return torch.matmul(x.reshape(-1, T, L)[:, :, Ncp + model.time_offset:Ncp + model.time_offset + M], W)
 
-def simulate(chan, n_batches, snr, wrong_timing=False):
+def simulate(chan, n_batches, snr, wrong_timing=False, random_sine=False):
     y = []
     for _ in range(n_batches):
         tx = model.modulate(model.core_encoder(features(64, 2560)))
         tx = tx/torch.sqrt(torch.mean(torch.abs(tx)**2))
         rx = HFChannel(Fs, chan, timing_jitter=0.001, foff_max=0.)(tx, snr(64))
+        if random_sine:
+            # interfering carrier on 20% of sequences
+            amp = (torch.rand(64) < 0.2)*(0.2 + 0.5*torch.rand(64))
+            freq = Fs*model.w[0]/(2*math.pi) + 800*torch.rand(64) - 20
+            rx = rx + amp[:, None]*torch.exp(2j*math.pi*freq[:, None]*torch.arange(rx.shape[1])/Fs)
         if wrong_timing:
             # half of them on the sidelobe of the cyclic prefix correlation, 88 samples early
             n = 88 + rng.integers(-10, 10) if rng.random() < 0.5 else rng.integers(40, L - 40)
@@ -66,9 +71,9 @@ def score(y):
     return torch.sum(net(y[:, :-1], y[:, 1:]), dim=1)
 
 with torch.no_grad():
-    y = simulate("random", args.batches, lambda n: args.snr[0] + (args.snr[1] - args.snr[0])*torch.rand(n))
+    y = simulate("random", args.batches, lambda n: args.snr[0] + (args.snr[1] - args.snr[0])*torch.rand(n), random_sine=True)
     noise = carriers(torch.randn(64, 500*L, dtype=torch.complex64))
-    noise = torch.cat([noise, simulate("random", args.batches, lambda n: 20*torch.rand(n), wrong_timing=True)])
+    noise = torch.cat([noise, simulate("random", args.batches, lambda n: 20*torch.rand(n), wrong_timing=True, random_sine=True)])
 opt = torch.optim.Adam(net.parameters(), 2e-3)
 sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, args.steps)
 right = torch.full((96,), K)

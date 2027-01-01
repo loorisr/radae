@@ -51,8 +51,8 @@ class RADEv3Receiver:
     """Feed nin samples (see self.nin) to process(), returns 4 feature vectors or None."""
 
     ALPHA = 0.94          # smoothing of cyclic prefix and frame correlations, per symbol
-    TSIG = 0.36           # signal detection threshold
-    TSINE = 3.0           # peak to minimum correlation ratio, a sine wave has no peak
+    TSIG = 0.31           # signal detection threshold to sync, noise is below 0.30
+    THOLD = 0.24          # and to stay in sync
     NSYNC = 4             # consecutive detections to sync
     TALIGN = 4.0          # log likelihood ratio between the best two carrier offsets to sync
     ALPHA_ALIGN = 0.95    # forgetting factor of the carrier offset scores
@@ -121,18 +121,20 @@ class RADEv3Receiver:
         self.R = a*self.R + (1 - a)*R
         self.P = a*self.P + (1 - a)*P
 
-        rho = np.abs(self.R)/(self.P + 1e-12)
+        # an interfering sine wave adds the same correlation to every timing, so remove the median
+        R = self.R - (np.median(self.R.real) + 1j*np.median(self.R.imag))
+        rho = np.abs(R)/(self.P + 1e-12)
         self.g = int(np.argmax(rho))
         self.Ry_max = float(rho[self.g])
-        self.sig = self.Ry_max > self.TSIG and self.Ry_max > self.TSINE*float(np.min(rho))
+        self.sig = self.Ry_max > self.TSIG
         if self.state == "sync":
             # track the peak close to the current timing, sidelobes have a biased freq offset
             n = (int(round(self.delta_hat)) + np.arange(-self.Ncp, self.Ncp + 1)) % L
             g = int(n[np.argmax(rho[n])])
             self.new = self.sig and self.Ry_max > self.TNEW*rho[g]
-            self.sig = self.sig and rho[g] > self.TSIG
+            self.sig = bool(rho[g] > self.THOLD)
             self.g, self.Ry_max = g, float(rho[g])
-        self.f_frac = -np.angle(self.R[self.g])*self.Fs/(2*np.pi*M)
+        self.f_frac = -np.angle(R[self.g])*self.Fs/(2*np.pi*M)
         # the correlation is RY_INF without noise.  Reads low on multipath channels
         r = min(self.Ry_max, self.RY_INF - 0.005)
         self.snr_est_dB = 10*np.log10(r/(self.RY_INF - r) + 1e-9) - 10*np.log10(3000/self.B)
