@@ -826,3 +826,19 @@ add_test(NAME v2_tx2_ch
                        --compare --clip_start 50 --clip_end 50 --delta 0.1")
          set_tests_properties(v2_tx2_ch PROPERTIES PASS_REGULAR_EXPRESSION "PASS")
 
+
+# V2 with the optional peak limiter and cyclic prefix averaging.  The limiter costs a little without noise (0.160
+# against 0.148), the gain of both options is at low SNR
+add_test(NAME v2_clip_cp_combine
+         COMMAND sh -c "cd ${CMAKE_SOURCE_DIR}; \
+                       ./tx2.sh 250725/checkpoints/checkpoint_epoch_200.pth wav/brian_g8sez.wav v2_clip_tx.f32 --tx_clip 0.8; \
+                       ./rx2.sh 250725/checkpoints/checkpoint_epoch_200.pth 250725a_ml_sync v2_clip_tx.f32 /dev/null --agc --cp_combine --quiet; \
+                       python3 loss.py features_in.f32 features_out_rx2.f32 --loss_test 0.18 --acq_time_test 1.0 --clip_end 100")
+         set_tests_properties(v2_clip_cp_combine PROPERTIES PASS_REGULAR_EXPRESSION "PASS")
+
+# RADE V3 (experimental) -----------------------------------------------------------------------------------
+
+# waveform, limiter and channel model
+add_test(NAME v3_unit
+         COMMAND sh -c "cd ${CMAKE_SOURCE_DIR}; python3 test/v3_unit.py")
+         set_tests_properties(v3_unit PROPERTIES PASS_REGULAR_EXPRESSION "PASS")
