@@ -96,7 +96,8 @@ class RADAE(nn.Module):
                  w2_dec = 32,
                  w1_dec_stateful = 96,
                  peak = False,
-                 timing_jitter = 0.001
+                 timing_jitter = 0.001,
+                 symbol_period = 0.02           # OFDM symbol period including CP (s), no pilots case: V2 0.02, V3 0.04
                 ):
 
         super(RADAE, self).__init__()
@@ -161,7 +162,7 @@ class RADAE(nn.Module):
         if self.pilots:
             Ts = 0.03                                   # OFDM QPSK symbol period (without pilots or CP)
         else:
-            Ts = 0.02
+            Ts = symbol_period
         Rs = 1/Ts                                       # OFDM QPSK symbol rate
         Nsmf = Nzmf*self.latent_dim // bps              # total number of QPSK symbols in a modem frame across all carriers
         
@@ -861,7 +862,7 @@ class RADAE(nn.Module):
             #print(self.correct_time_offset)
             # Use vector multiply to create a shape (batch,Nc) 2D tensor
             phase_offset = -self.correct_time_offset*torch.reshape(self.w,(1,self.Nc))
-            phase_offset = torch.reshape(phase_offset,(num_batches,self.Nc,1))
+            phase_offset = torch.reshape(phase_offset,(1,self.Nc,1))
         
             # change to (batch,Nc,timestep), as all time steps get the same phase offset
             rx_sym = rx_sym.permute(0,2,1)
