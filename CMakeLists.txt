@@ -842,3 +842,27 @@ add_test(NAME v2_clip_cp_combine
 add_test(NAME v3_unit
          COMMAND sh -c "cd ${CMAKE_SOURCE_DIR}; python3 test/v3_unit.py")
          set_tests_properties(v3_unit PROPERTIES PASS_REGULAR_EXPRESSION "PASS")
+
+# transmitter, simulated channel, streaming receiver.  Typical losses are 0.19, 0.17, 0.20 and 0.28
+foreach(t "awgn -2 0.24 0" "mpp 3 0.24 0" "mpd 5 0.26 0" "awgn 6 0.40 0.3")
+    separate_arguments(t)
+    list(GET t 0 chan)
+    list(GET t 1 snr)
+    list(GET t 2 loss)
+    list(GET t 3 sine)
+    set(name v3_${chan})
+    if (sine GREATER 0)
+        set(name v3_${chan}_sine)
+    endif()
+    add_test(NAME ${name}
+             COMMAND sh -c "cd ${CMAKE_SOURCE_DIR}; \
+                           ${CMAKE_BINARY_DIR}/src/lpcnet_demo -features wav/brian_g8sez.wav ${name}_in.f32; \
+                           python3 test/v3_spot.py v3/model.pth ${name}_in.f32 --chan ${chan} --snr ${snr} --freq_offset -25 \
+                           --sine_amp ${sine} --sine_freq 1500 --loss_test ${loss}; rm -f ${name}_in.f32")
+    set_tests_properties(${name} PROPERTIES PASS_REGULAR_EXPRESSION "PASS")
+endforeach()
+
+# no false acquisitions on noise
+add_test(NAME v3_noise
+         COMMAND sh -c "cd ${CMAKE_SOURCE_DIR}; python3 test/v3_spot.py v3/model.pth --noise 300")
+         set_tests_properties(v3_noise PROPERTIES PASS_REGULAR_EXPRESSION "PASS")

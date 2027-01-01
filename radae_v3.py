@@ -54,7 +54,7 @@ class RADEv3Receiver:
     TSIG = 0.31           # signal detection threshold to sync, noise is below 0.30
     THOLD = 0.24          # and to stay in sync
     NSYNC = 4             # consecutive detections to sync
-    TALIGN = 4.0          # log likelihood ratio between the best two carrier offsets to sync
+    TALIGN = 5.0          # log likelihood ratio between the best two carrier offsets to sync
     ALPHA_ALIGN = 0.95    # forgetting factor of the carrier offset scores
     TREALIGN = 9.0        # log likelihood ratio to change the carrier offset in sync
     FMAX = 90.            # largest freq offset (Hz)
@@ -69,6 +69,7 @@ class RADEv3Receiver:
     AGC_TC = 0.1          # AGC time constant (s)
     P_TARGET = 0.5        # AGC target power
     CP_COMBINE_SNR = 2.0  # average the cyclic prefix when the SNR estimate is below this
+    TINT = 20.            # a carrier this much stronger than the median has interference on it, more than fading does
 
     def __init__(self, model, bpf=True, agc=True, eoo=True, cp_combine=True, verbose=False):
         assert model.align is not None, "no carrier alignment network, run train_align_v3.py"
@@ -83,6 +84,7 @@ class RADEv3Receiver:
         self.fir = StreamingFIR(bpf_taps(101, self.Fs, self.B, float(w[-1] + w[0])/2)) if bpf else None
         pend = np.fft.fft(model.pend.numpy())
         self.active = np.abs(pend) > 1e-3*np.max(np.abs(pend))
+        assert np.sum(self.active) == model.Nc
         self.pend_f = pend[self.active]
         self.W_align = model.align.dft_matrix(model)
         self.power = 0.
@@ -107,8 +109,14 @@ class RADEv3Receiver:
         self.count_eoo = 0
         self.freq_offset = self.delta_hat = self.delta_rate = 0.
         self.phase = 1. + 0j
-        self.power_carriers = np.zeros(self.model.Nc + 2*self.model.align.kmax)
+        self._reset_carriers()
         self.snr_est_dB = -10.
+
+    def _reset_carriers(self):
+        self.power_carriers = np.zeros(self.model.Nc + 2*self.model.align.kmax)
+        self.n_carriers = 0   # number of symbols in the smoothed power
+        self.interference = np.zeros(len(self.power_carriers), dtype=bool)
+        self.power_interference = 0.   # fraction of the received power
 
     def _correlate(self):
         """Smoothed cyclic prefix correlation at each possible symbol start.  The smoothed power
@@ -145,7 +153,13 @@ class RADEv3Receiver:
         # the median ignores an interfering carrier.  Allow for the slope of the input filter
         n = np.r_[0:K, len(X) - K:len(X)]
         noise = np.median(self.power_carriers[n]/self._filter_gain(n - K, freq)) + 1e-12
-        signal = max(np.sum(self.power_carriers[K:-K]) - self.model.Nc*noise, 0.01*noise)
+        # two path channels have deep notches, but the peaks are less than 6 dB above the median
+        p = self.power_carriers
+        self.n_carriers += 1
+        self.interference = p > (self.TINT + 24/self.n_carriers)*np.median(p[K:-K])
+        self.power_interference = np.sum(p[self.interference])/np.sum(p)
+        good = ~self.interference[K:-K]
+        signal = max(np.sum(p[K:-K][good]) - np.sum(good)*noise, 0.01*noise)*self.model.Nc/np.sum(good)
         self.snr_est_dB = 10*np.log10(signal*self.Fs/(noise*self.M*3000))
 
     def _filter_gain(self, carrier, freq):
@@ -167,6 +181,7 @@ class RADEv3Receiver:
         with torch.no_grad():
             X = torch.matmul(torch.from_numpy(x), self.W_align)
             self._snr(X[1].numpy(), freq)
+            X[:, torch.from_numpy(self.interference)] = 0.
             score = torch.log_softmax(self.model.align(X[0], X[1]), dim=-1).numpy()
         self.score = self.ALPHA_ALIGN*self.score + score
         k = np.arange(-K, K + 1)
@@ -201,7 +216,7 @@ class RADEv3Receiver:
                 # the scores are for one timing
                 self.count = 0
                 self.score[:] = 0.
-                self.power_carriers[:] = 0.
+                self._reset_carriers()
                 self.freq_offset = self.f_frac
             self.delta_hat = float(self.g)
             self.count += 1
@@ -214,7 +229,7 @@ class RADEv3Receiver:
                 self.count = 0
                 self.freq_offset += k*self.df
                 self.score = np.roll(self.score, -k)
-                self.power_carriers[:] = 0.
+                self._reset_carriers()
                 if self.verbose:
                     print(f"{self.s:5d} sync  timing {self.g:3d} freq {self.freq_offset:6.1f} Hz llr {llr:4.1f} SNR {self.snr_est_dB:4.1f} dB")
             return None
@@ -235,6 +250,7 @@ class RADEv3Receiver:
             if k != 0 and llr > self.TREALIGN:
                 self.freq_offset += k*self.df
                 self.score = np.zeros_like(self.score)
+                self._reset_carriers()
                 if self.verbose:
                     print(f"{self.s:5d} moved {k:d} carriers, freq {self.freq_offset:6.1f} Hz")
 
@@ -286,10 +302,13 @@ class RADEv3Receiver:
         rx = self.buf[st:st + L]*self.phase*np.exp(-1j*w*np.arange(L))
         rx = torch.from_numpy(rx.astype(np.complex64))
 
+        K = self.model.align.kmax
+        interference = self.interference[K:-K]
+
         # end of over: the channel measured from a known symbol is sparse in time
         y = np.fft.fft(rx[Ncp:].numpy())
         H = np.zeros(M, dtype=np.complex64)
-        H[self.active] = y[self.active]/self.pend_f
+        H[self.active] = np.where(interference, 0., y[self.active]/self.pend_f)
         h = np.abs(np.fft.ifft(H))**2
         metric = (np.sum(h[:Ncp]) + np.sum(h[-Ncp:]))/(np.sum(h) + 1e-12)
         self.eoo_metric = self.ALPHA_EOO*self.eoo_metric + (1 - self.ALPHA_EOO)*float(metric)
@@ -300,5 +319,9 @@ class RADEv3Receiver:
             # one sample step would rotate the phase of the carriers by about 70 degrees
             m.correct_time_offset = m.time_offset - (self.delta_hat - round(self.delta_hat))
             self.z_hat = m.demodulate(rx[None, :])
+            if np.any(interference):
+                # like a notch in the channel, and undo the effect of the interference on the AGC
+                self.z_hat *= torch.from_numpy(np.repeat(~interference, 2)).float()
+                self.z_hat /= max(0.05, 1. - self.power_interference)**0.5
             features = m.core_decoder_statefull(self.z_hat)[0]
         return features.numpy()
