@@ -61,6 +61,7 @@ parser.set_defaults(auxdata=True)
 parser.add_argument('--no_auxdata', action='store_false', dest='auxdata', help='disable auxiliary data symbol (default enabled)')
 parser.set_defaults(end_of_over_v2=True)
 parser.add_argument('--no_eoo', action='store_false', dest='end_of_over_v2', help='disable end-of-over sequence (default enabled)')
+parser.add_argument('--tx_clip', type=float, default=0., help='peak limiter clip level, try 0.8 for about 0.8 dB more average power at the same peak power, signal is compatible with any V2 receiver (default 0, disabled)')
 args = parser.parse_args()
 
 os.environ['CUDA_VISIBLE_DEVICES'] = ""
@@ -93,7 +94,7 @@ if args.auxdata:
 features = torch.tensor(features)
 print(f"Processing: {nb_features_rounded} feature vectors")
 
-transmitter = RADEv2Transmitter(model)
+transmitter = RADEv2Transmitter(model, tx_clip=args.tx_clip)
 enc_stride = model.enc_stride
 num_frames = nb_features_rounded // enc_stride
 

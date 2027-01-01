@@ -106,6 +106,7 @@ parser.add_argument('--no_wrong_k', action='store_false', dest='wrong_k', help='
 parser.add_argument('--rx_cal', type=str, default="auto", help='receiver calibration sidecar (.json) for the model, "auto": rx_v2_cal.json in the model directory if present, else built in defaults')
 parser.add_argument('--write_wrong_k', type=str, default="", help='path to wrong carrier detector output file dim (seq_len,3) .f32: rho, acquisition vetoed (0/1), mistune (-1,0,+1)')
 parser.add_argument('--timing_rate_max_ppm', type=float, default=250, help='PI timing loop clamp on tracked sample clock offset in ppm (default 250)')
+parser.add_argument('--cp_combine', action='store_true', help='average the cyclic prefix with the samples it is a copy of at low SNRs, about 0.5 dB gain on AWGN (default disabled)')
 args = parser.parse_args()
 
 # receiver calibration sidecar, model specific constants (e.g. mistune direction bias)

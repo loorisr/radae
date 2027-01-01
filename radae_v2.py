@@ -33,6 +33,7 @@
 import sys
 import numpy as np
 import torch
+from radae.limiter import StreamingLimiter, combine_cp
 
 
 class RADEv2Receiver:
@@ -62,6 +63,7 @@ class RADEv2Receiver:
    DIR_T         = 1.0    # mistune direction: decision threshold on |slope - bias| (deg/sample)
    DIR_NMIN      = 50     # mistune direction: min symbols of evidence
    DIR_TIMEOUT   = 100    # mistune direction: symbols after last veto/drop it stays active
+   CP_COMBINE_SNR = 2.0  # --cp_combine: average the cyclic prefix when the SNR estimate is below this (dB)
    DIR_BIAS      = 1.74   # mistune direction: slope with carriers aligned (deg/sample), model
                           # specific, overridden by the model's rx_v2_cal.json sidecar
 
@@ -383,7 +385,10 @@ class RADEv2Receiver:
          self.rx_phase_vec * self.rx_buf[st:en], dtype=torch.complex64
       )
       self.rx_sym_td = (self.rx_phase_vec * self.rx_buf[st:en])[self.Ncp:]
-      return self.model.receiver(self.rx_i, run_decoder=False)
+      rx_i = self.rx_i
+      if getattr(self.args, "cp_combine", False) and self.snr_est_dB < self.CP_COMBINE_SNR:
+         rx_i = combine_cp(rx_i.reshape(self.Ns, self.sym_len), self.M, self.Ncp, self.model.time_offset).flatten()
+      return self.model.receiver(rx_i, run_decoder=False)
 
    def _detect_eoo(self):
       """Detect EOO using channel time-domain sparsity."""
@@ -473,8 +478,9 @@ class RADEv2Transmitter:
           samples = tx.eoo()
    """
 
-   def __init__(self, model):
+   def __init__(self, model, tx_clip=0.):
       self.model      = model
+      self.limiter    = StreamingLimiter(model.w, model.Fs, tx_clip) if tx_clip else None
       self.M          = model.M
       self.Ncp        = model.Ncp
       self.Ns         = model.Ns
@@ -525,6 +531,8 @@ class RADEv2Transmitter:
 
          tx = torch.reshape(tx_cp, (self.Ns * self.sym_len,)).numpy().astype(np.csingle)
 
+      if self.limiter:
+         tx = self.limiter(tx)
       if self.ssb_bpf_en:
          tx = self._ssb_bpf.bpf(tx)
 
@@ -533,6 +541,8 @@ class RADEv2Transmitter:
    def eoo(self):
       """Return the V2 end-of-over sequence as complex64 IQ samples."""
       eoo = self.model.eoo_v2.numpy().flatten().astype(np.csingle)
+      if self.limiter:
+         eoo = self.limiter(eoo)
       if self.ssb_bpf_en:
          eoo = self._ssb_bpf.bpf(eoo)
       return eoo
