@@ -32,6 +32,10 @@ For deployment and distribution of RADE please use the [C port](https://github.c
 
 RADE V2 has been extensively beta tested, including on-air tests by radio amateurs around the world. RADE V1 and V2 are now stable waveforms: any change to the waveform or model weights will be released as a new mode, not as an update to an existing one. Official release announcements are made on the [FreeDV blog](https://freedv.org/blog/). RADE is experimental radio, please see the RADE Introduction and Operator Guide ([FreeDV-036](https://github.com/drowe67/radae/blob/main/doc/rade_intro_waveform.pdf)) for operating tips and known limitations.
 
+## RADE V3 (experimental)
+
+[README_v3.md](README_v3.md) describes a prototype of a successor to V2, tested in simulation only.
+
 # Quickstart
 
 1. Installation section below.
