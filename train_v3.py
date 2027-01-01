@@ -26,7 +26,7 @@ parser.add_argument('--steps', type=int, default=72000, help='number of training
 parser.add_argument('--batch-size', type=int, default=512)
 parser.add_argument('--sequence-length', type=int, default=400, help='feature vectors per sequence (default 400, 4 seconds)')
 parser.add_argument('--lr', type=float, default=0.003, help='peak learning rate (default 0.003)')
-parser.add_argument('--initial-checkpoint', type=str, default="", help='start from the weights of this model')
+parser.add_argument('--initial-checkpoint', type=str, default="", help='start from the weights of this model, V2 or V3')
 parser.add_argument('--save_every', type=int, default=2000, help='save a checkpoint every this many steps')
 parser.add_argument('--seed', type=int, default=1)
 args = parser.parse_args()
@@ -41,7 +41,10 @@ print(f"{features.shape[0]/360000:.1f} hours of speech, {device}", file=sys.stde
 model_args = dict(latent_dim=args.latent_dim, symbol_period=args.symbol_period, w1_dec=args.w1_dec, tx_clip=args.tx_clip)
 model = RADEV3(**model_args)
 if args.initial_checkpoint:
-    model.load_state_dict(torch.load(args.initial_checkpoint, map_location='cpu', weights_only=True)['state_dict'], strict=False)
+    sd = torch.load(args.initial_checkpoint, map_location='cpu', weights_only=True)['state_dict']
+    sd = {k: v for k, v in sd.items() if k.startswith(('core_encoder.', 'core_decoder.'))}
+    missing, _ = model.load_state_dict(sd, strict=False)
+    assert all('statefull' in k for k in missing), missing
 model.to(device)
 model.move_device(device)
 params = [p for n, p in model.named_parameters() if 'statefull' not in n]

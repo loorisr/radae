@@ -68,7 +68,6 @@ class RADEv3Receiver:
     BETA_F = 0.95         # freq offset tracking
     AGC_TC = 0.1          # AGC time constant (s)
     P_TARGET = 0.5        # AGC target power
-    RY_INF = 0.947        # cyclic prefix correlation of a noise free signal, for the SNR estimate
     CP_COMBINE_SNR = 2.0  # average the cyclic prefix when the SNR estimate is below this
 
     def __init__(self, model, bpf=True, agc=True, eoo=True, cp_combine=True, verbose=False):
@@ -99,6 +98,7 @@ class RADEv3Receiver:
     def _idle(self):
         self.state = "idle"
         self.count = self.count_new = 0
+        self.holdoff = 0
         self.R = np.zeros(self.L, dtype=np.complex64)
         self.P = np.zeros(self.L, dtype=np.float32)
         self.score = np.zeros(2*self.model.align.kmax + 1)
@@ -107,6 +107,7 @@ class RADEv3Receiver:
         self.count_eoo = 0
         self.freq_offset = self.delta_hat = self.delta_rate = 0.
         self.phase = 1. + 0j
+        self.power_carriers = np.zeros(self.model.Nc + 2*self.model.align.kmax)
         self.snr_est_dB = -10.
 
     def _correlate(self):
@@ -135,9 +136,25 @@ class RADEv3Receiver:
             self.sig = bool(rho[g] > self.THOLD)
             self.g, self.Ry_max = g, float(rho[g])
         self.f_frac = -np.angle(R[self.g])*self.Fs/(2*np.pi*M)
-        # the correlation is RY_INF without noise.  Reads low on multipath channels
-        r = min(self.Ry_max, self.RY_INF - 0.005)
-        self.snr_est_dB = 10*np.log10(r/(self.RY_INF - r) + 1e-9) - 10*np.log10(3000/self.B)
+
+    def _snr(self, X, freq):
+        """Update the SNR estimate (3 kHz noise bandwidth) from the power of the carriers, and the
+        noise in the unused carriers either side of them"""
+        K, a = self.model.align.kmax, self.ALPHA
+        self.power_carriers = a*self.power_carriers + (1 - a)*np.abs(X)**2
+        # the median ignores an interfering carrier.  Allow for the slope of the input filter
+        n = np.r_[0:K, len(X) - K:len(X)]
+        noise = np.median(self.power_carriers[n]/self._filter_gain(n - K, freq)) + 1e-12
+        signal = max(np.sum(self.power_carriers[K:-K]) - self.model.Nc*noise, 0.01*noise)
+        self.snr_est_dB = 10*np.log10(signal*self.Fs/(noise*self.M*3000))
+
+    def _filter_gain(self, carrier, freq):
+        """Power gain of the input filter"""
+        if self.fir is None:
+            return 1.
+        w = self.model.w.numpy()[0] + 2*np.pi*(carrier*self.df + freq)/self.Fs
+        h = self.fir.h
+        return np.abs(np.exp(-1j*np.outer(w, np.arange(len(h)))) @ h)**2
 
     def _align(self, timing, freq):
         """Update the scores of each integer carrier offset from freq, using the last two symbols.
@@ -149,6 +166,7 @@ class RADEv3Receiver:
         x = np.stack([x[n0:n0 + M], x[L + n0:L + n0 + M]]).astype(np.complex64)
         with torch.no_grad():
             X = torch.matmul(torch.from_numpy(x), self.W_align)
+            self._snr(X[1].numpy(), freq)
             score = torch.log_softmax(self.model.align(X[0], X[1]), dim=-1).numpy()
         self.score = self.ALPHA_ALIGN*self.score + score
         k = np.arange(-K, K + 1)
@@ -175,13 +193,15 @@ class RADEv3Receiver:
         self._correlate()
 
         if self.state == "idle":
-            if not self.sig:
+            self.holdoff = max(0, self.holdoff - 1)
+            if not self.sig or self.holdoff:
                 self.count = 0
                 return None
             if self.count == 0 or abs((self.g - self.delta_hat + L/2) % L - L/2) > self.Ncp:
                 # the scores are for one timing
                 self.count = 0
                 self.score[:] = 0.
+                self.power_carriers[:] = 0.
                 self.freq_offset = self.f_frac
             self.delta_hat = float(self.g)
             self.count += 1
@@ -194,6 +214,7 @@ class RADEv3Receiver:
                 self.count = 0
                 self.freq_offset += k*self.df
                 self.score = np.roll(self.score, -k)
+                self.power_carriers[:] = 0.
                 if self.verbose:
                     print(f"{self.s:5d} sync  timing {self.g:3d} freq {self.freq_offset:6.1f} Hz llr {llr:4.1f} SNR {self.snr_est_dB:4.1f} dB")
             return None
@@ -209,8 +230,8 @@ class RADEv3Receiver:
         if self.sig:
             self.freq_offset += (1 - self.BETA_F)*ferr
 
+        k, llr = self._align(self.delta_hat, self.freq_offset)
         if self.sig:
-            k, llr = self._align(self.delta_hat, self.freq_offset)
             if k != 0 and llr > self.TREALIGN:
                 self.freq_offset += k*self.df
                 self.score = np.zeros_like(self.score)
@@ -220,7 +241,8 @@ class RADEv3Receiver:
         features = self._decode()
 
         self.count_new = self.count_new + 1 if self.new else 0
-        self.count = 0 if self.sig else self.count + 1
+        # leaky, so an isolated noise peak doesn't keep us in sync after the signal has gone
+        self.count = max(0, self.count - 4) if self.sig else self.count + 1
         reason = ""
         self.count_eoo = self.count_eoo + 1 if self.eoo_metric > self.TEOO else 0
         if self.eoo_en and self.count_eoo == 2:
@@ -233,7 +255,11 @@ class RADEv3Receiver:
             if self.verbose:
                 print(f"{self.s:5d} idle  {reason}")
             self._idle()
-            return None if reason == "end of over" else features
+            if reason == "end of over":
+                # don't sync on the remaining end of over symbols
+                self.holdoff = 2*RADEv3Transmitter.N_EOO
+                return None
+            return features
 
         # keep the symbol away from the ends of the buffer by adjusting the next block size
         shift = L//4
