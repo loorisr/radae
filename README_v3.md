@@ -86,7 +86,7 @@ The V2 waveform can be trained in the same way, and **works with the existing V2
 | MPP | 8 | 0.183 | 0.177 | 0.177 | 0.153 |
 | MPD | 5 | 1.516 | 1.356 | 0.365 | 0.240 |
 
-The retrained weights need the limiter at the transmitter (`--tx_clip 1.0`), without it they are worse than the original weights on AWGN and MPP.  They are not in this repo, see `export_v2_checkpoint.py` for how to make them.
+The retrained weights need the limiter at the transmitter (`--tx_clip 1.0`), without it they are worse than the original weights on AWGN and MPP.  They are in `v2_retrained/model.pth`, for comparison with V3 rather than as a replacement for V2, as they were only trained for 5000 steps.  Use them in place of the V2 checkpoint in both `tx2.py` and `rx2.py`.  `export_v2_checkpoint.py` shows how they were made.
 
 # Receiver
 

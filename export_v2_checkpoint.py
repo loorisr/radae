@@ -2,11 +2,11 @@
   Make a checkpoint for tx2.py/rx2.py from a model trained by train_v3.py with the V2 waveform.
   The V2 frame sync network and receiver are used unchanged, but both ends need the new weights.
 
-  python3 train_v3.py train.npy v2_retrained --symbol_period 0.02 --lr 0.0015 \
+  python3 train_v3.py train.npy v2_train --symbol_period 0.02 --lr 0.0015 \
           --initial-checkpoint 250725/checkpoints/checkpoint_epoch_200.pth
-  python3 export_v2_checkpoint.py 250725/checkpoints/checkpoint_epoch_200.pth v2_retrained/model.pth v2_retrained/v2.pth
-  python3 tx2.py v2_retrained/v2.pth features_in.f32 tx.iqf32 --tx_clip 1.0
-  python3 rx2.py v2_retrained/v2.pth 250725a_ml_sync tx.iqf32 features_out.f32 --agc --cp_combine
+  python3 export_v2_checkpoint.py 250725/checkpoints/checkpoint_epoch_200.pth v2_train/model.pth v2_retrained/model.pth
+  python3 tx2.py v2_retrained/model.pth features_in.f32 tx.iqf32 --tx_clip 1.0
+  python3 rx2.py v2_retrained/model.pth 250725a_ml_sync tx.iqf32 features_out.f32 --agc --cp_combine
 """
 
 import argparse
