@@ -1,0 +1,11 @@
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+model                        chan  PAPR      -4     -2      0      2      5     10     20
+../final_v3/model.pth        mpp    1.7   0.429  0.322  0.250  0.200  0.152  0.113  0.094
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+../ft_v3_28/model.pth        mpp    2.1   0.494  0.371  0.288  0.230  0.174  0.129  0.107

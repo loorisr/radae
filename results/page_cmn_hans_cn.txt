@@ -1,0 +1,29 @@
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+UTT	cmn_hans_cn	10400579561005332584.wav	FEMALE	6.9	具体说来，据说可以通过正确解读微表情来判断一个人是否在撒谎。
+RES	cmn_hans_cn	good	v2	loss 0.075	starts -2.68 s	end lag -4
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+RES	cmn_hans_cn	good	v3	loss 0.077	starts -2.76 s	end lag -4
+RES	cmn_hans_cn	weak	v2	loss 0.317	starts -2.08 s	end lag -4
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+RES	cmn_hans_cn	weak	v3	loss 0.197	starts -2.64 s	end lag -4
+RES	cmn_hans_cn	fading	v2	loss 0.269	starts -2.20 s	end lag -4
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+RES	cmn_hans_cn	fading	v3	loss 0.164	starts -2.68 s	end lag -4
+RES	cmn_hans_cn	severe	v2	loss 1.176	starts -2.60 s	end lag -4
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+RES	cmn_hans_cn	severe	v3	loss 0.165	starts -2.64 s	end lag -4

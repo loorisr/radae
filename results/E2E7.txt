@@ -1,0 +1,228 @@
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+encoder: 916440
+decoder: 1462132
+encoder: 916440
+decoder: 1462132
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+decoder stateful: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+awgn PNR   -2 | v2 loss 0.397 med 0.383 decoded  96% | v2opt loss 0.322 med 0.315 decoded  96% | v3 loss 0.227 med 0.222 decoded  96%
+awgn PNR    0 | v2 loss 0.293 med 0.288 decoded  97% | v2opt loss 0.251 med 0.247 decoded  98% | v3 loss 0.188 med 0.181 decoded  97%
+awgn PNR    5 | v2 loss 0.163 med 0.160 decoded  98% | v2opt loss 0.154 med 0.151 decoded  98% | v3 loss 0.131 med 0.129 decoded  98%
+awgn PNR   15 | v2 loss 0.096 med 0.095 decoded  98% | v2opt loss 0.100 med 0.100 decoded  98% | v3 loss 0.099 med 0.099 decoded  98%
+mpg PNR    3 | v2 loss 0.385 med 0.279 decoded  89% | v2opt loss 0.370 med 0.253 decoded  92% | v3 loss 0.244 med 0.195 decoded  91%
+mpp PNR    2 | v2 loss 0.357 med 0.299 decoded  97% | v2opt loss 0.307 med 0.281 decoded  97% | v3 loss 0.236 med 0.207 decoded  96%
+mpp PNR    8 | v2 loss 0.183 med 0.165 decoded  98% | v2opt loss 0.177 med 0.166 decoded  98% | v3 loss 0.174 med 0.143 decoded  97%
+mpd PNR    5 | v2 loss 1.516 med 1.425 decoded  95% | v2opt loss 1.356 med 1.234 decoded  97% | v3 loss 0.216 med 0.200 decoded  94%

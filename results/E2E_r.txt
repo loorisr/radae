@@ -1,0 +1,8 @@
+awgn PNR   -2 | v2 loss 0.470 med 0.407 decoded  75% | v2opt loss 0.268 med 0.266 decoded  97% | v3 loss 0.229 med 0.224 decoded  96%
+awgn PNR    0 | v2 loss 0.310 med 0.308 decoded  96% | v2opt loss 0.220 med 0.212 decoded  98% | v3 loss 0.187 med 0.185 decoded  97%
+awgn PNR    5 | v2 loss 0.182 med 0.176 decoded  98% | v2opt loss 0.150 med 0.142 decoded  98% | v3 loss 0.130 med 0.129 decoded  98%
+awgn PNR   15 | v2 loss 0.101 med 0.100 decoded  98% | v2opt loss 0.099 med 0.096 decoded  98% | v3 loss 0.100 med 0.097 decoded  98%
+mpg PNR    3 | v2 loss 0.388 med 0.315 decoded  81% | v2opt loss 0.264 med 0.220 decoded  94% | v3 loss 0.248 med 0.206 decoded  91%
+mpp PNR    2 | v2 loss 0.376 med 0.344 decoded  95% | v2opt loss 0.264 med 0.235 decoded  97% | v3 loss 0.238 med 0.218 decoded  96%
+mpp PNR    8 | v2 loss 0.204 med 0.189 decoded  98% | v2opt loss 0.177 med 0.159 decoded  98% | v3 loss 0.163 med 0.143 decoded  97%
+mpd PNR    5 | v2 loss 0.564 med 0.428 decoded  95% | v2opt loss 0.365 med 0.298 decoded  97% | v3 loss 0.242 med 0.209 decoded  94%

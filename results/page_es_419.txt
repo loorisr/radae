@@ -1,0 +1,29 @@
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+UTT	es_419	10084850086754329587.wav	MALE	8.6	Esto parece tener sentido, ya que en la Tierra no se percibe su movimiento, ¿cierto?
+RES	es_419	good	v2	loss 0.064	starts -2.68 s	end lag -4
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+RES	es_419	good	v3	loss 0.064	starts -2.80 s	end lag -4
+RES	es_419	weak	v2	loss 0.269	starts -2.48 s	end lag -4
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+RES	es_419	weak	v3	loss 0.136	starts -2.40 s	end lag -4
+RES	es_419	fading	v2	loss 0.202	starts -2.20 s	end lag -4
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+RES	es_419	fading	v3	loss 0.134	starts -2.80 s	end lag -4
+RES	es_419	severe	v2	loss 1.010	starts -2.52 s	end lag -4
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+RES	es_419	severe	v3	loss 0.130	starts -2.16 s	end lag -4

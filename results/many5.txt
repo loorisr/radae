@@ -1,0 +1,36 @@
+awgn SNR  -4.0 offset  40.0 Hz: loss 0.278 BER 0.169 n_acq 1 acq  0.97 s  stop  0.13 s after speech  freq   0.0  SNR est  -4.7 dB
+loss each second: 0.28 0.29 0.20 0.27 0.26 0.28 0.29 0.35 0.29 0.30 0.27 0.26
+awgn SNR  -4.0 offset  40.0 Hz: loss 0.279 BER 0.155 n_acq 1 acq  1.16 s  stop  0.16 s after speech  freq   0.0  SNR est  -4.5 dB
+loss each second: 0.31 0.37 0.29 0.39 0.26 0.27 0.29 0.26 0.21 0.25 0.25
+awgn SNR  -4.0 offset  40.0 Hz: loss 0.213 BER 0.117 n_acq 1 acq  1.08 s  stop  0.16 s after speech  freq   0.0  SNR est  -4.5 dB
+loss each second: 0.32 0.25 0.23 0.19 0.21 0.22 0.21 0.19 0.18 0.20 0.17
+awgn SNR  20.0 offset  13.0 Hz: loss 0.112 BER 0.000 n_acq 1 acq  0.61 s  stop  0.17 s after speech  freq   0.0  SNR est  12.9 dB
+loss each second: 0.13 0.11 0.11 0.09 0.11 0.12 0.12 0.12 0.17 0.10 0.12 0.07
+awgn SNR  20.0 offset  13.0 Hz: loss 0.110 BER 0.000 n_acq 1 acq  0.40 s  stop  0.16 s after speech  freq   0.0  SNR est  12.9 dB
+loss each second: 0.17 0.14 0.13 0.13 0.18 0.11 0.12 0.08 0.08 0.06 0.07 0.09
+awgn SNR  20.0 offset  13.0 Hz: loss 0.085 BER 0.000 n_acq 1 acq  0.68 s  stop  0.16 s after speech  freq   0.0  SNR est  13.3 dB
+loss each second: 0.19 0.10 0.12 0.07 0.07 0.06 0.09 0.07 0.07 0.06 0.06 0.06
+mpd SNR   6.0 offset  13.0 Hz: loss 0.218 BER 0.136 n_acq 1 acq  0.69 s  stop  0.13 s after speech  freq   0.0  SNR est   3.2 dB
+loss each second: 0.18 0.19 0.26 0.33 0.18 0.20 0.23 0.22 0.30 0.18 0.19 0.14
+mpd SNR   6.0 offset  13.0 Hz: loss 0.211 BER 0.122 n_acq 1 acq  1.88 s  stop  0.16 s after speech  freq   0.0  SNR est   3.1 dB
+loss each second: 0.23 0.27 0.39 0.28 0.23 0.20 0.12 0.15 0.15 0.17 0.14
+mpd SNR   6.0 offset  13.0 Hz: loss 0.173 BER 0.124 n_acq 1 acq  1.08 s  stop  0.16 s after speech  freq   0.0  SNR est   3.1 dB
+loss each second: 0.22 0.21 0.22 0.14 0.17 0.17 0.15 0.14 0.11 0.16 0.11
+mpg SNR   3.0 offset -30.0 Hz: loss 0.161 BER 0.045 n_acq 1 acq  0.65 s  stop  0.13 s after speech  freq   0.0  SNR est   2.3 dB
+loss each second: 0.17 0.15 0.15 0.14 0.16 0.14 0.17 0.20 0.22 0.14 0.17 0.11
+mpg SNR   3.0 offset -30.0 Hz: loss 0.153 BER 0.051 n_acq 1 acq  0.48 s  stop  0.12 s after speech  freq   0.0  SNR est   2.5 dB
+loss each second: 0.18 0.18 0.19 0.19 0.22 0.14 0.18 0.13 0.10 0.11 0.12 0.11
+mpg SNR   3.0 offset -30.0 Hz: loss 0.129 BER 0.016 n_acq 1 acq  0.68 s  stop  0.12 s after speech  freq   0.0  SNR est   2.4 dB
+loss each second: 0.24 0.18 0.18 0.11 0.11 0.09 0.13 0.12 0.10 0.09 0.09 0.11
+mpp SNR   0.0 offset -60.0 Hz: loss 0.341 BER 0.202 n_acq 1 acq  0.73 s  stop  0.13 s after speech  freq   0.0  SNR est  -2.8 dB
+loss each second: 0.24 0.43 0.20 0.21 0.27 0.26 0.24 0.40 0.36 0.46 0.31 0.22
+mpp SNR   0.0 offset -60.0 Hz: loss 0.317 BER 0.158 n_acq 1 acq  1.88 s  stop  0.12 s after speech  freq   0.0  SNR est  -2.8 dB
+loss each second: 0.43 0.34 0.38 0.54 0.25 0.25 0.19 0.22 0.45 0.22 0.23
+mpp SNR   0.0 offset -60.0 Hz: loss 0.230 BER 0.107 n_acq 1 acq  1.08 s  stop  0.16 s after speech  freq   0.0  SNR est  -2.6 dB
+loss each second: 0.34 0.32 0.22 0.18 0.25 0.17 0.20 0.19 0.17 0.28 0.16
+mpp SNR   6.0 offset  70.0 Hz: loss 0.188 BER 0.052 n_acq 1 acq  0.61 s  stop  0.13 s after speech  freq   0.0  SNR est   2.1 dB
+loss each second: 0.17 0.21 0.16 0.19 0.16 0.17 0.15 0.23 0.26 0.18 0.24 0.13
+mpp SNR   6.0 offset  70.0 Hz: loss 0.168 BER 0.037 n_acq 1 acq  3.24 s  stop  0.12 s after speech  freq   0.0  SNR est   2.2 dB
+loss each second: 0.23 0.26 0.19 0.15 0.15 0.13 0.12 0.17 0.13
+mpp SNR   6.0 offset  70.0 Hz: loss 0.146 BER 0.063 n_acq 1 acq  1.04 s  stop  0.12 s after speech  freq   0.0  SNR est   2.0 dB
+loss each second: 0.22 0.20 0.17 0.17 0.14 0.11 0.13 0.12 0.10 0.17 0.09 0.13

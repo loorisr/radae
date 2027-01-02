@@ -1,0 +1,2 @@
+After 3 s without speech, the timing and frequency were right when the speech started in 87 to 98% of overs, and 0.01 to 0.17 s of speech was lost on average.
+Après 3 s de bruit de fond, la synchro est maintenant juste dès le début de la parole dans 87 à 98 % des essais simulés, contre 29 à 63 % avant la correction.

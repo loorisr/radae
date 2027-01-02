@@ -1,0 +1,17 @@
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+final loss 0.511
+speech: log likelihood ratio, 99% of wrong timings less than 3.2, 90% of AWGN -4 dB more than 2.7
+silence: log likelihood ratio, 99% of wrong timings less than 1.5, 90% of AWGN -4 dB more than 12.0
+awgn -4.0 dB speech: wrong carrier 1.6% after 8 symbols, 0.0% after 16
+mpp -1.0 dB speech: wrong carrier 7.7% after 8 symbols, 1.9% after 16
+mpd  3.0 dB speech: wrong carrier 6.5% after 8 symbols, 1.1% after 16
+awgn -4.0 dB silence: wrong carrier 0.0% after 8 symbols, 0.0% after 16
+mpp -1.0 dB silence: wrong carrier 1.9% after 8 symbols, 0.1% after 16
+mpd  3.0 dB silence: wrong carrier 0.5% after 8 symbols, 0.0% after 16
+
+real	2m18,504s
+user	3m2,891s
+sys	1m17,683s

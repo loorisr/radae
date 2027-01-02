@@ -1,0 +1,64 @@
+ar_eg good v2 loss 0.066 starts -2.76 s	ar_eg good v3 loss 0.076 starts -2.68 s
+ar_eg weak v2 loss 0.262 starts -2.44 s	ar_eg weak v3 loss 0.162 starts -2.40 s
+ar_eg fading v2 loss 0.315 starts -2.60 s	ar_eg fading v3 loss 0.183 starts -2.64 s
+ar_eg severe v2 loss 1.229 starts -2.16 s	ar_eg severe v3 loss 0.167 starts -2.80 s
+cmn_hans_cn good v2 loss 0.075 starts -2.68 s	cmn_hans_cn good v3 loss 0.077 starts -2.76 s
+cmn_hans_cn weak v2 loss 0.317 starts -2.08 s	cmn_hans_cn weak v3 loss 0.197 starts -2.64 s
+cmn_hans_cn fading v2 loss 0.269 starts -2.20 s	cmn_hans_cn fading v3 loss 0.164 starts -2.68 s
+cmn_hans_cn severe v2 loss 1.176 starts -2.60 s	cmn_hans_cn severe v3 loss 0.165 starts -2.64 s
+de_de good v2 loss 0.061 starts -2.76 s	de_de good v3 loss 0.066 starts -2.76 s
+de_de weak v2 loss 0.260 starts -2.44 s	de_de weak v3 loss 0.162 starts -2.00 s
+de_de fading v2 loss 0.222 starts -2.60 s	de_de fading v3 loss 0.168 starts -2.76 s
+de_de severe v2 loss 1.089 starts -2.60 s	de_de severe v3 loss 0.131 starts -2.72 s
+en_us good v2 loss 0.073 starts -2.76 s	en_us good v3 loss 0.070 starts -2.80 s
+en_us weak v2 loss 0.308 starts -2.36 s	en_us weak v3 loss 0.146 starts -2.48 s
+en_us fading v2 loss 0.220 starts -2.48 s	en_us fading v3 loss 0.155 starts -2.48 s
+en_us severe v2 loss 0.884 starts -2.76 s	en_us severe v3 loss 0.182 starts -2.76 s
+es_419 good v2 loss 0.064 starts -2.68 s	es_419 good v3 loss 0.064 starts -2.80 s
+es_419 weak v2 loss 0.269 starts -2.48 s	es_419 weak v3 loss 0.136 starts -2.40 s
+es_419 fading v2 loss 0.202 starts -2.20 s	es_419 fading v3 loss 0.134 starts -2.80 s
+es_419 severe v2 loss 1.010 starts -2.52 s	es_419 severe v3 loss 0.130 starts -2.16 s
+fr_fr good v2 loss 0.097 starts -2.72 s	fr_fr good v3 loss 0.119 starts -2.76 s
+fr_fr weak v2 loss 0.433 starts -2.44 s	fr_fr weak v3 loss 0.232 starts -2.76 s
+fr_fr fading v2 loss 0.284 starts -2.48 s	fr_fr fading v3 loss 0.221 starts -2.76 s
+fr_fr severe v2 loss 1.433 starts -2.28 s	fr_fr severe v3 loss 0.216 starts -2.64 s
+ja_jp good v2 loss 0.087 starts -2.76 s	ja_jp good v3 loss 0.115 starts -2.84 s
+ja_jp weak v2 loss 0.280 starts -2.16 s	ja_jp weak v3 loss 0.227 starts -2.60 s
+ja_jp fading v2 loss 0.273 starts -2.16 s	ja_jp fading v3 loss 0.216 starts -2.24 s
+ja_jp severe v2 loss 0.892 starts -1.88 s	ja_jp severe v3 loss 0.205 starts -2.08 s
+ru_ru good v2 loss 0.059 starts -2.72 s	ru_ru good v3 loss 0.077 starts -2.76 s
+ru_ru weak v2 loss 0.251 starts -2.56 s	ru_ru weak v3 loss 0.168 starts -2.56 s
+ru_ru fading v2 loss 0.229 starts -2.00 s	ru_ru fading v3 loss 0.156 starts -1.96 s
+ru_ru severe v2 loss 1.487 starts -2.64 s	ru_ru severe v3 loss 0.224 starts -2.80 s
+LANG	ar_eg	good	60s		v2	0.066	100%	v3	0.077	99%
+LANG	ar_eg	weak	60s		v2	0.287	99%	v3	0.189	99%
+LANG	ar_eg	fading	60s		v2	0.297	99%	v3	0.191	99%
+LANG	ar_eg	severe	60s		v2	1.052	99%	v3	0.179	99%
+LANG	cmn_hans_cn	good	60s		v2	0.076	100%	v3	0.080	99%
+LANG	cmn_hans_cn	weak	60s		v2	0.294	99%	v3	0.170	99%
+LANG	cmn_hans_cn	fading	60s		v2	0.261	99%	v3	0.173	99%
+LANG	cmn_hans_cn	severe	60s		v2	0.768	99%	v3	0.158	98%
+LANG	de_de	good	60s		v2	0.058	100%	v3	0.056	99%
+LANG	de_de	weak	60s		v2	0.238	99%	v3	0.126	99%
+LANG	de_de	fading	60s		v2	0.216	98%	v3	0.120	98%
+LANG	de_de	severe	60s		v2	0.729	99%	v3	0.109	99%
+LANG	en_us	good	60s		v2	0.075	100%	v3	0.076	100%
+LANG	en_us	weak	60s		v2	0.315	99%	v3	0.182	99%
+LANG	en_us	fading	60s		v2	0.269	100%	v3	0.175	99%
+LANG	en_us	severe	60s		v2	0.906	99%	v3	0.176	99%
+LANG	es_419	good	60s		v2	0.062	100%	v3	0.072	99%
+LANG	es_419	weak	60s		v2	0.270	99%	v3	0.170	99%
+LANG	es_419	fading	60s		v2	0.274	98%	v3	0.163	99%
+LANG	es_419	severe	60s		v2	0.823	100%	v3	0.156	99%
+LANG	fr_fr	good	60s		v2	0.071	100%	v3	0.086	100%
+LANG	fr_fr	weak	60s		v2	0.309	98%	v3	0.200	98%
+LANG	fr_fr	fading	60s		v2	0.260	99%	v3	0.203	99%
+LANG	fr_fr	severe	60s		v2	0.981	99%	v3	0.197	96%
+LANG	ja_jp	good	60s		v2	0.079	100%	v3	0.110	99%
+LANG	ja_jp	weak	60s		v2	0.298	99%	v3	0.191	98%
+LANG	ja_jp	fading	60s		v2	0.260	99%	v3	0.190	98%
+LANG	ja_jp	severe	60s		v2	0.745	100%	v3	0.194	99%
+LANG	ru_ru	good	60s		v2	0.076	100%	v3	0.081	100%
+LANG	ru_ru	weak	60s		v2	0.313	99%	v3	0.174	99%
+LANG	ru_ru	fading	60s		v2	0.282	98%	v3	0.185	98%
+LANG	ru_ru	severe	60s		v2	0.905	99%	v3	0.168	98%

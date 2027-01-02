@@ -1,0 +1,48 @@
+mpd_10_1 0.201 acq 1 1.81 stop 0.17
+0.18 acq 0.24 0.18 stop   405 idle end of over;
+mpd_10_2 0.194 acq 1 1.08 stop 0.16
+0.18 acq 0.18 0.17 stop   405 idle end of over;
+mpd_10_3 0.173 acq 1 1.28 stop 0.16
+0.19 acq 0.15 0.11 stop   405 idle end of over;
+mpd_10_4 0.183 acq 1 1.27 stop 0.16
+0.20 acq 0.11 0.15 stop   405 idle end of over;
+mpd_10_5 0.161 acq 1 1.35 stop 0.16
+0.12 acq 0.14 0.12 stop   405 idle end of over;
+mpd_10_6 0.140 acq 1 1.78 stop 0.15
+0.13 acq 0.11 0.11 stop   405 idle end of over;
+mpd_10_7 0.127 acq 1 2.10 stop 0.17
+0.11 acq 0.12  stop   406 idle end of over;
+mpd_10_8 0.202 acq 1 0.89 stop 0.16
+0.14 acq 0.15 0.17 stop   381 idle end of over;
+mpd_3_1 0.253 acq 1 1.77 stop 0.13
+0.21 acq 0.32 0.27 stop   404 idle end of over;
+mpd_3_2 0.262 acq 1 1.08 stop 0.12
+0.28 acq 0.22 0.23 stop   404 idle end of over;
+mpd_3_3 0.239 acq 1 1.64 stop 0.12
+0.27 acq 0.13 0.20 stop   404 idle end of over;
+mpd_3_4 0.236 acq 1 1.43 stop 0.11
+0.26 acq 0.16 0.18 stop   404 idle end of over;
+mpd_3_5 0.243 acq 1 1.43 stop 0.12
+0.14 acq 0.18 0.16 stop   404 idle end of over;
+mpd_3_6 0.271 acq 1 0.86 stop 0.11
+0.33 acq 0.12 0.17 stop   404 idle end of over;
+mpd_3_7 0.185 acq 1 2.42 stop 0.13
+0.18 acq 0.20  stop   405 idle end of over;
+mpd_3_8 0.255 acq 1 0.89 stop 0.16
+0.16 acq 0.18 0.22 stop   381 idle end of over;
+mpp_-2_1 0.358 acq 1 1.37 stop 0.17
+0.31 acq 0.28 0.25 stop   405 idle end of over;
+mpp_-2_2 0.365 acq 1 1.04 stop 0.12
+0.40 acq 0.29 0.28 stop   404 idle end of over;
+mpp_-2_3 0.422 acq 1 0.76 stop 0.16
+0.43 acq 0.36 0.24 stop   405 idle end of over;
+mpp_-2_4 0.353 acq 1 1.15 stop 0.15
+0.63 acq 0.21 0.19 stop   405 idle end of over;
+mpp_-2_5 0.404 acq 1 2.79 stop 0.12
+0.33 acq 0.18  stop   404 idle end of over;
+mpp_-2_6 0.467 acq 1 0.98 stop 0.15
+0.99 acq 0.13 0.17 stop   405 idle end of over;
+mpp_-2_7 0.377 acq 1 0.74 stop 0.17
+1.50 acq 0.14 0.27 stop   406 idle end of over;
+mpp_-2_8 0.226 acq 1 0.97 stop 0.12
+0.12 acq 0.22 0.33 stop   380 idle end of over;

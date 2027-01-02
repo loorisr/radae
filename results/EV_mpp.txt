@@ -1,0 +1,16 @@
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 50.00 Rs': 62.50 Ts': 0.016 Nsmf:  28 Ns:   2 Nc:  14 M: 128 Ncp: 32
+model                        chan  PAPR      -4     -2      0      2      5     10     20
+nts/checkpoint_epoch_200.pth mpp    3.4   0.825  0.572  0.408  0.299  0.202  0.128  0.090
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 50.00 Rs': 62.50 Ts': 0.016 Nsmf:  28 Ns:   2 Nc:  14 M: 128 Ncp: 32
+../ft_v2geom/model.pth       mpp    1.8   0.495  0.368  0.282  0.221  0.164  0.117  0.092
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+../t2/final.pth              mpp    1.7   0.422  0.318  0.247  0.199  0.152  0.113  0.094

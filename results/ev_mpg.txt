@@ -1,0 +1,11 @@
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+model                        chan  PAPR      -4     -2      0      2      5     10     20
+../final_v3/model.pth        mpg    1.7   0.522  0.398  0.307  0.241  0.175  0.119  0.087
+encoder: 916440
+decoder: 1462132
+decoder stateful: 1462132
+d: 56 fs: 4 Tz: 0.040 Rs: 25.00 Rs': 27.78 Ts': 0.036 Nsmf:  28 Ns:   1 Nc:  28 M: 288 Ncp: 32
+../ft_v3_28/model.pth        mpg    2.1   0.600  0.461  0.358  0.281  0.203  0.137  0.101
